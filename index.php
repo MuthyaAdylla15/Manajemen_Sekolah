@@ -32,10 +32,40 @@ if (isset($_GET['export'])) {
             break;
 
         case 'guru':
-            fputcsv($out, ['Nama', 'Username', 'Role', 'Status']);
-            $q = mysqli_query($conn, "SELECT nama, username, role, status FROM users");
+            fputcsv($out, [
+                'Username',
+                'Nama Lengkap',
+                'NIP',
+                'Jenis Kelamin',
+                'Jabatan',
+                'Bidang Studi',
+                'Status'
+            ]);
+
+            $q = mysqli_query($conn, "
+        SELECT 
+            username,
+            nama_lengkap,
+            nip,
+            jenis_kelamin,
+            jabatan,
+            bidang_studi,
+            status
+        FROM users
+        WHERE role = 'guru'
+        ORDER BY nama_lengkap ASC
+    ");
+
             while ($r = mysqli_fetch_assoc($q)) {
-                fputcsv($out, $r);
+                fputcsv($out, [
+                    $r['username'],
+                    $r['nama_lengkap'],
+                    $r['nip'],
+                    $r['jenis_kelamin'] == 'L' ? 'Laki-laki' : 'Perempuan',
+                    $r['jabatan'],
+                    $r['bidang_studi'],
+                    ucfirst($r['status'])
+                ]);
             }
             break;
 
