@@ -7,7 +7,7 @@ require_once '../../includes/sidebar.php';
 
 <div id="content">
     <?php require_once '../../includes/navbar.php'; ?>
-    
+
     <div class="main-content">
         <div class="container-fluid">
             <div class="d-flex justify-content-between align-items-center mb-4">
@@ -70,7 +70,7 @@ require_once '../../includes/sidebar.php';
                                     <option value="">-- Pilih Kelas --</option>
                                     <?php
                                     $k_query = mysqli_query($conn, "SELECT * FROM kelas WHERE status='aktif'");
-                                    while($k = mysqli_fetch_assoc($k_query)){
+                                    while ($k = mysqli_fetch_assoc($k_query)) {
                                         echo "<option value='{$k['id']}'>{$k['nama_kelas']}</option>";
                                     }
                                     ?>
