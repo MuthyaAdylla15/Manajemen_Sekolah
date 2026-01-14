@@ -13,11 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $status = $_POST['status'];
 
     $query = "UPDATE siswa SET nis='$nis', nisn='$nisn', nama_lengkap='$nama', jenis_kelamin='$jk', kelas_id='$kelas', status='$status' WHERE id=$id";
-    
+
     if (mysqli_query($conn, $query)) {
         header("Location: index.php");
     } else {
         echo "Error: " . mysqli_error($conn);
     }
 }
-?>
