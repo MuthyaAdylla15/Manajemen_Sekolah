@@ -7,7 +7,7 @@ require_once '../../includes/sidebar.php';
 
 <div id="content">
     <?php require_once '../../includes/navbar.php'; ?>
-    
+
     <div class="main-content">
         <div class="container-fluid">
             <div class="d-sm-flex align-items-center justify-content-between mb-4">
@@ -48,25 +48,25 @@ require_once '../../includes/sidebar.php';
                                 $result = mysqli_query($conn, $query);
                                 while ($row = mysqli_fetch_assoc($result)) :
                                 ?>
-                                <tr>
-                                    <td>
-                                        <div class="font-weight-bold text-primary"><?= $row['nis'] ?></div>
-                                        <div class="small text-muted"><?= $row['nisn'] ?></div>
-                                    </td>
-                                    <td><?= $row['nama_lengkap'] ?></td>
-                                    <td><span class="badge bg-info text-white"><?= $row['nama_kelas'] ?? 'Belum ada' ?></span></td>
-                                    <td><?= $row['jenis_kelamin'] ?></td>
-                                    <td><?= $row['no_telepon'] ?? '-' ?></td>
-                                    <td>
-                                        <span class="badge rounded-pill bg-<?= $row['status'] == 'aktif' ? 'success' : 'secondary' ?>">
-                                            <?= ucfirst($row['status']) ?>
-                                        </span>
-                                    </td>
-                                    <td>
-                                        <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-warning btn-sm btn-circle" title="Edit"><i class="fas fa-pen"></i></a>
-                                        <a href="delete.php?id=<?= $row['id'] ?>" class="btn btn-danger btn-sm btn-circle" onclick="return confirm('Hapus data?')" title="Hapus"><i class="fas fa-trash"></i></a>
-                                    </td>
-                                </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="font-weight-bold text-primary"><?= $row['nis'] ?></div>
+                                            <div class="small text-muted"><?= $row['nisn'] ?></div>
+                                        </td>
+                                        <td><?= $row['nama_lengkap'] ?></td>
+                                        <td><span class="badge bg-info text-white"><?= $row['nama_kelas'] ?? 'Belum ada' ?></span></td>
+                                        <td><?= $row['jenis_kelamin'] ?></td>
+                                        <td><?= $row['no_telepon'] ?? '-' ?></td>
+                                        <td>
+                                            <span class="badge rounded-pill bg-<?= $row['status'] == 'aktif' ? 'success' : 'secondary' ?>">
+                                                <?= ucfirst($row['status']) ?>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <a href="edit.php?id=<?= $row['id'] ?>" class="btn btn-warning btn-sm btn-circle" title="Edit"><i class="fas fa-pen"></i></a>
+                                            <a href="delete.php?id=<?= $row['id'] ?>" class="btn btn-danger btn-sm btn-circle" onclick="return confirm('Hapus data?')" title="Hapus"><i class="fas fa-trash"></i></a>
+                                        </td>
+                                    </tr>
                                 <?php endwhile; ?>
                             </tbody>
                         </table>
