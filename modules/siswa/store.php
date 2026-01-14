@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $email = mysqli_real_escape_string($conn, $_POST['email']);
     $kelas = $_POST['kelas_id'];
     $thn_masuk = $_POST['tahun_masuk'];
-    
+
     // Data Ortu
     $ayah = mysqli_real_escape_string($conn, $_POST['nama_ayah']);
     $ibu = mysqli_real_escape_string($conn, $_POST['nama_ibu']);
@@ -37,4 +37,3 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         echo "Error: " . mysqli_error($conn);
     }
 }
-?>
