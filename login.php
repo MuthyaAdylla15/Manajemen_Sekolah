@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $_SESSION['user_id'] = $row['id'];
             $_SESSION['nama_lengkap'] = $row['nama_lengkap'];
             $_SESSION['role'] = $row['role'];
-            
+
             $id = $row['id'];
             mysqli_query($conn, "UPDATE users SET last_login = NOW() WHERE id = $id");
 
@@ -32,16 +32,32 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - Manajemen Sekolah</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: #eef2f7; display: flex; align-items: center; justify-content: center; height: 100vh; }
-        .login-box { width: 100%; max-width: 400px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 30px; }
+        body {
+            background: #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
     </style>
 </head>
+
 <body>
     <div class="login-box">
         <h4 class="text-center mb-4 fw-bold text-primary">MANAJEMEN SEKOLAH</h4>
@@ -61,4 +77,5 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </form>
     </div>
 </body>
+
 </html>
