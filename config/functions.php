@@ -2,19 +2,19 @@
 
 /**
  * =================================================
- * GLOBAL FUNCTIONS
+ * GLOBAL FUNCTIONS - SIAP PRODUKSI
  * =================================================
  */
 
 /* =====================
-   SESSION (SAFE)
+   SESSION (AMAN)
 ===================== */
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
 /* =====================
-   DATABASE
+   DATABASE CONNECTION
 ===================== */
 require_once __DIR__ . '/database.php';
 
@@ -35,14 +35,14 @@ function base_url(string $path = ''): string
 ===================== */
 function check_login(): void
 {
-    if (!isset($_SESSION['user_id'])) {
-        header('Location: ' . base_url('index.php'));
+    if (empty($_SESSION['user_id'])) {
+        header('Location: ' . base_url('login.php'));
         exit;
     }
 }
 
 /* =====================
-   HELPER REDIRECT
+   REDIRECT HELPER
 ===================== */
 function redirect(string $path): void
 {
@@ -51,9 +51,9 @@ function redirect(string $path): void
 }
 
 /* =====================
-   ESCAPE OUTPUT (SECURITY)
+   ESCAPE OUTPUT (ANTI XSS)
 ===================== */
-function e(string $str): string
+function e(?string $str): string
 {
-    return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
 }
