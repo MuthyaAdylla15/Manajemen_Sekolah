@@ -13,7 +13,9 @@
             </a>
             <ul class="dropdown-menu dropdown-menu-end shadow animated--grow-in" aria-labelledby="userDropdown">
                 <li><a class="dropdown-item" href="#"><i class="fas fa-user fa-sm fa-fw mr-2 text-gray-400"></i> Profil</a></li>
-                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
                 <li><a class="dropdown-item text-danger" href="<?= base_url('logout.php') ?>"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2"></i> Logout</a></li>
             </ul>
         </li>
