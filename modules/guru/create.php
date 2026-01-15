@@ -7,7 +7,7 @@ require_once '../../includes/sidebar.php';
 
 <div id="content">
     <?php require_once '../../includes/navbar.php'; ?>
-    
+
     <div class="main-content">
         <div class="container-fluid">
             <div class="d-flex justify-content-between align-items-center mb-4">
@@ -54,9 +54,9 @@ require_once '../../includes/sidebar.php';
                                 <label class="form-label">Email</label>
                                 <input type="email" name="email" class="form-control">
                             </div>
-                            
+
                             <h6 class="col-12 mt-4 mb-2 text-primary font-weight-bold">Info Jabatan & Login</h6>
-                            
+
                             <div class="col-md-6">
                                 <label class="form-label">Jabatan</label>
                                 <input type="text" name="jabatan" class="form-control" placeholder="Guru Mapel / Wali Kelas">
