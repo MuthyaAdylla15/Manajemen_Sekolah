@@ -43,18 +43,12 @@ if (isset($_GET['export'])) {
             ]);
 
             $q = mysqli_query($conn, "
-        SELECT 
-            username,
-            nama_lengkap,
-            nip,
-            jenis_kelamin,
-            jabatan,
-            bidang_studi,
-            status
-        FROM users
-        WHERE role = 'guru'
-        ORDER BY nama_lengkap ASC
-    ");
+                SELECT username, nama_lengkap, nip, jenis_kelamin,
+                       jabatan, bidang_studi, status
+                FROM users
+                WHERE role = 'guru'
+                ORDER BY nama_lengkap ASC
+            ");
 
             while ($r = mysqli_fetch_assoc($q)) {
                 fputcsv($out, [
@@ -145,6 +139,73 @@ $saldo = $prestasi - $pelanggaran;
     <div class="container-fluid">
 
         <h1 class="h3 mb-4 font-weight-bold">Dashboard & Ekspor Data</h1>
+
+        <!-- =====================
+     DASHBOARD CARD (FITUR BARU)
+===================== -->
+        <div class="row mb-4">
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-left-primary">
+                    <div class="card-body">
+                        <h6 class="text-primary font-weight-bold">Siswa Aktif</h6>
+                        <h2><?= $siswa ?></h2>
+                        <small>Total data siswa</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-left-success">
+                    <div class="card-body">
+                        <h6 class="text-success font-weight-bold">Guru Aktif</h6>
+                        <h2><?= $guru ?></h2>
+                        <small>Total data guru</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-left-secondary">
+                    <div class="card-body">
+                        <h6 class="text-secondary font-weight-bold">Kelas</h6>
+                        <h2><?= $kelas ?></h2>
+                        <small>Total kelas aktif</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-left-info">
+                    <div class="card-body">
+                        <h6 class="text-info font-weight-bold">Mata Pelajaran</h6>
+                        <h2><?= $mapel ?></h2>
+                        <small>Total mapel</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-left-warning">
+                    <div class="card-body">
+                        <h6 class="text-warning font-weight-bold">Jam Pelajaran</h6>
+                        <h2><?= $jam ?></h2>
+                        <small>Total jam pelajaran</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card shadow border-left-danger">
+                    <div class="card-body">
+                        <h6 class="text-danger font-weight-bold">Saldo Poin</h6>
+                        <h2><?= $saldo ?></h2>
+                        <small>Prestasi - Pelanggaran</small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
 
         <!-- =====================
      EXPORT BUTTONS
